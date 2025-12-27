@@ -1,0 +1,43 @@
+{
+    "name": "react-vite-template-starter",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview --open",
+        "buildprev": "vite build && vite preview --open",
+        "deploy": "npm run build && gh-pages -d dist"
+    },
+    "browserslist": [
+        "cover 99.5%"
+    ],
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4.1.17",
+        "autoprefixer": "^10.4.22",
+        "postcss": "^8.5.6",
+        "prettier": "3.0.3",
+        "sass": "^1.69.5",
+        "sharp": "^0.32.6",
+        "svgo": "^3.0.2",
+        "tailwindcss": "^4.1.17",
+        "vite": "^4.4.5",
+        "vite-plugin-image-optimizer": "^1.1.7"
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "^4.1.1",
+        "chart.js": "^4.5.1",
+        "chartjs-adapter-date-fns": "^3.0.0",
+        "clsx": "^2.1.1",
+        "date-fns": "^4.1.0",
+        "framer-motion": "^12.23.24",
+        "motion": "^12.23.24",
+        "react": "^18.2.0",
+        "react-chartjs-2": "^5.3.1",
+        "react-date-range": "^2.0.1",
+        "react-dom": "^18.2.0",
+        "react-icons": "^5.5.0",
+        "tailwind-merge": "^3.4.0"
+    }
+}

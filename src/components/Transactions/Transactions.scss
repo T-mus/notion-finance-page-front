@@ -1,0 +1,344 @@
+.transactions {
+    padding: 0px 6px;
+
+    &__chart {
+        box-shadow: 0px 0px 4px rgba(56, 56, 54, 1);
+        padding: 15px;
+        border-radius: 8px;
+    }
+}
+
+.transactions__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.transactions__chart-wrapper {
+    position: relative;
+}
+
+.transactions__chart-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+
+    .no-data-message {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+}
+
+// 👇 Кнопки range тепер на всю ширину з рівними відступами
+.ranges {
+    display: flex;
+    justify-content: space-between; // 👈 рівні відступи
+    width: 100%;
+    margin-top: 16px; // відступ від графіка
+    gap: 8px;
+
+    button {
+        // display: inline;
+        padding: 8px 16px;
+        border-radius: 8px;
+        // background: #383836;
+        background: none;
+        box-shadow: 0px 0px 4px rgba(56, 56, 54, 1);
+        transition: all 0.4s ease 0s;
+
+        cursor: pointer;
+        color: #fff;
+
+        &.active {
+            // background: #8d5bc1;
+            box-shadow: 0px 0px 8px rgba(255, 255, 255, 0.4);
+        }
+
+        &:hover:not(.active) {
+            // background: #e5e5e5;
+            box-shadow: 0px 0px 10px rgb(65, 65, 63);
+        }
+    }
+}
+
+// Type Selector (Custom Select)
+.type-selector {
+    position: relative;
+    min-width: 140px;
+    z-index: 50;
+
+    &__trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: #383836; // Використовую твій темний колір
+        border-radius: 8px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+
+        .arrow {
+            color: #888;
+            transition: transform 0.2s ease;
+        }
+
+        &.active {
+            border-color: #555;
+            .arrow {
+                transform: rotate(180deg);
+            }
+        }
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        width: 100%;
+        background: #383836;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        padding: 4px;
+        border: 1px solid #444;
+    }
+
+    &__item {
+        padding: 8px 12px;
+        font-size: 14px;
+        color: #ccc;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.15s ease;
+        margin-bottom: 2px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &:hover {
+            background: #4a4a48;
+            color: #fff;
+        }
+
+        &.selected {
+            background: #555;
+            color: #fff;
+            font-weight: 500;
+        }
+    }
+}
+
+// Date range picker:
+.date-picker {
+    position: relative;
+
+    &__popup {
+        position: absolute;
+        top: 120%;
+        right: 0;
+        z-index: 100;
+        background: #383836;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border: 1px solid #444;
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px; // Як у селекта
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        background: #383836; // Темний фон
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        min-width: 140px;
+        border: 1px solid transparent;
+
+        &.active {
+            border-color: #555;
+
+            svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        span {
+            padding-right: 8px;
+        }
+
+        svg {
+            color: #888;
+            transition: all 0.3s ease 0s;
+        }
+    }
+}
+
+// Фон всього календаря
+.rdrCalendarWrapper {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-radius: 12px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+// Верхня панель (де пише дату словами)
+.rdrDateDisplayWrapper {
+    background-color: #1e1e1e !important;
+}
+
+// Самі дати (числа) в верхній панелі
+.rdrDateDisplayItem {
+    background: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px !important;
+
+    input {
+        color: #ffffff !important; // Колір тексту дати
+    }
+}
+
+// Активна дата в верхній панелі
+.rdrDateDisplayItemActive {
+    border-color: #fff !important;
+}
+
+// Вибір місяця і року (стрілочки і селекти)
+.rdrMonthAndYearWrapper {
+    align-items: center !important;
+    height: 40px !important;
+    padding-top: 0 !important;
+
+    button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #2d2d2d !important;
+        width: 32px !important; // Фіксований розмір кнопки
+        height: 32px !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+
+        &:hover {
+            background: #444 !important;
+        }
+
+        // Сама стрілочка (трикутник)
+        i {
+            display: block !important;
+            width: 0 !important;
+            height: 0 !important;
+            border-style: solid !important;
+            transform: none !important; // Прибираємо зайві повороти
+            margin: 0 !important;
+        }
+
+        // Кнопка "Вправо" (Наступний місяць) -> Трикутник дивиться вправо
+        &.rdrNextButton i {
+            border-width: 5px 0 5px 7px !important;
+            border-color: transparent transparent transparent #fff !important;
+            margin-left: 2px !important; // Візуальна корекція центру
+        }
+
+        // Кнопка "Вліво" (Попередній місяць) -> Трикутник дивиться вліво
+        &.rdrPprevButton i {
+            border-width: 5px 7px 5px 0 !important;
+            border-color: transparent #fff transparent transparent !important;
+            margin-right: 2px !important; // Візуальна корекція центру
+        }
+    }
+}
+
+.rdrMonthAndYearPickers {
+    select {
+        color: #ffffff !important;
+        background: #383836 !important; // 👈 Темно-сірий фон
+        border-radius: 6px !important; // Заокруглення
+        cursor: pointer !important;
+        border: 1px solid transparent !important;
+        transition: all 0.3s ease 0s;
+
+        &:hover {
+            background: #30302e !important; // Світліший при наведенні
+        }
+
+        option {
+            background: #1e1e1e !important; // Фон випадаючого списку
+            color: #fff !important;
+        }
+    }
+}
+
+// Дні тижня (Пн, Вт...)
+.rdrWeekDay {
+    color: #888 !important;
+}
+
+// Числа місяця (звичайні)
+.rdrDayNumber {
+    span {
+        color: #ffffff !important; // Білі цифри
+    }
+}
+
+// Числа сусіднього місяця (напівпрозорі)
+.rdrDayPassive {
+    .rdrDayNumber span {
+        color: #444 !important;
+    }
+}
+
+// Сьогоднішній день
+.rdrDayToday .rdrDayNumber span:after {
+    background: #fff !important; // Крапка під сьогоднішньою датою
+}
+
+// --- 3. Стилі для ВИБРАНОГО ДІАПАЗОНУ ---
+// Це те, що ти питав про "чорний фон і білий текст"
+
+// Колір фону вибраного діапазону
+.rdrSelected,
+.rdrInRange,
+.rdrStartEdge,
+.rdrEndEdge {
+    // 👇 Тут задаєш колір виділення (наприклад, фіолетовий)
+    background: #8b5cf6 !important;
+
+    // Якщо хочеш градієнт або прозорість для проміжку:
+    // &.rdrInRange {
+    //     background: rgba(139, 92, 246, 0.2) !important;
+    //     color: #8B5CF6 !important;
+    // }
+}
+
+// Колір тексту вибраного діапазону
+.rdrSelected,
+.rdrInRange,
+.rdrStartEdge,
+.rdrEndEdge {
+    .rdrDayNumber span {
+        color: #ffffff !important; // Білий текст на вибраному
+    }
+}

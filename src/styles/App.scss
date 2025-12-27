@@ -1,0 +1,65 @@
+//< Font ↓
+$fontFamilly: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Consolas',
+    monospace;
+$fontSize: 14px;
+$fzColor: #fff;
+
+//< Basic colors ↓
+$bgColor: #191919;
+
+//< Basic sizes ↓
+$minWidth: 320;
+$containerWidth: 1270;
+$tamplateWidth: 1920;
+
+//< Basic breakppoints ↓
+$mb1min: 992.9px;
+$mb1max: 992.8px;
+$mb2min: 768.9px;
+$mb2max: 768.8px;
+$mb3min: 480.9px;
+$mb3max: 480.8px;
+
+/* --------------------
+| Main Styles ↓
+---------------------*/
+._container {
+    max-width: $containerWidth + px;
+    margin: 0 auto;
+    padding: 0px 15px;
+}
+
+/* -------------------- 
+| Additional files ↓
+---------------------*/
+@import 'null-style.scss';
+
+.app {
+    // padding: 20px;
+    font-size: 50px;
+    display: flex;
+    justify-content: flex-start;
+    font-weight: 600;
+    div {
+        display: inline;
+        padding: 0px 10px 0px 0px;
+    }
+}
+
+.currency {
+    display: inline-block;
+    transition: transform 0.1s ease;
+}
+
+.currency.active {
+    animation: spin 0.1s ease infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
