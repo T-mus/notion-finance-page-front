@@ -33,7 +33,7 @@ export default defineConfig(() => {
             base: '/',
         },
         build: {
-            base: 'react-vite-template-starter',
+            base: '/notion-finance-page-front',
             rollupOptions: {
                 input: {
                     main: resolve(__dirname, 'index.html'),
